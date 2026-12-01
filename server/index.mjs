@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from 'jose';
@@ -46,6 +47,12 @@ app.use(
 app.get('/health', (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json({ status: 'ok' });
+});
+
+app.get('/assets/logo.png', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.sendFile(fileURLToPath(new URL('../web/assets/logo.png', import.meta.url)));
 });
 
 async function requireCustomerSession(req, res, next) {

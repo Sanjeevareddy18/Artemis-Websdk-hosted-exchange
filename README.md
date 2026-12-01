@@ -58,7 +58,11 @@ For a Hosted Exchange SDK config, do not add `apiKey`, `channelId`, `channelName
 
 The provider fetches a fresh token for each SDK initialization and treats backend failures as startup failures. Do not persist bootstrap tokens in local storage.
 
-## 4. Verify the setup
+## 4. Chatbot logo
+
+The chatbot logo is stored at `web/assets/logo.png` and served publicly by the backend at `GET /assets/logo.png` (for example `https://<your-backend>/assets/logo.png`). Use that URL wherever the chat UI needs a logo or avatar.
+
+## 5. Verify the setup
 
 1. Sign in to the customer application from an allowlisted origin.
 2. Confirm `POST /api/artemis/bootstrap` authenticates the customer and calls Runtime's `POST /api/v1/sdk/customer-sessions`.
