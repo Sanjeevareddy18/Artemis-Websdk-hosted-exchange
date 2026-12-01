@@ -110,10 +110,6 @@ export function createArtemisBootstrapRouter({ requireCustomerSession }) {
     } catch (error) {
       console.error('[Artemis Bootstrap] Runtime request failed', {
         errorName: error instanceof Error ? error.name : 'UnknownError',
-        errorMessage: error instanceof Error ? error.message : undefined,
-        causeCode: error?.cause?.code,
-        causeMessage: error?.cause?.message,
-        runtimeHost: runtimeUrl.host,
         durationMs: Date.now() - startTime,
       });
       next(error);
